@@ -1,0 +1,122 @@
+/* ==========================================
+   1. MAIN FOOTER
+   ========================================== */
+
+.store-footer {
+
+    background-color: var(--nav-bg);
+    color: #F9FAFB;
+    padding: 40px 8% 20px;
+    margin-top: 50px;
+    border-top: 3px solid var(--accent-color);
+}
+
+
+/* ==========================================
+   2. FOOTER CONTENT
+   ========================================== */
+
+.footer-content {
+
+    /* Sections side by side display chestundi */
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+
+/* ==========================================
+   3. BRAND NAME
+   ========================================== */
+
+.footer-brand h2 {
+
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+.footer-brand span {
+
+    color: var(--accent-color);
+    margin-left: 4px;
+}
+
+.footer-brand p {
+
+    color: #E5E7EB;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   4. QUICK LINKS
+   ========================================== */
+
+.footer-links {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-links h3 {
+
+    margin: 0 0 5px;
+}
+
+.footer-links button {
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #E5E7EB;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+/* 4.1 Button hover effect */
+
+.footer-links button:hover {
+
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   5. COPYRIGHT SECTION
+   ========================================== */
+
+.footer-bottom {
+
+    border-top: 1px solid rgba(229, 231, 235, 0.2);
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #E5E7EB;
+}
+
+
+/* ==========================================
+   6. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .footer-content {
+
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .store-footer {
+
+        padding: 30px 5% 15px;
+    }
+}

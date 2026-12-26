@@ -1,0 +1,26 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+myvenv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# React
+node_modules/
+dist/
+
+# Uploaded images
+uploads/
+
+# Database backups
+*.dump
+*.backup
+backups/
+
+# Temporary files
+*.log

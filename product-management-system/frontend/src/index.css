@@ -1,0 +1,99 @@
+/* ==========================================
+   1. GLOBAL THEME COLORS
+   ========================================== */
+
+:root {
+
+    --primary-bg: #F9FAFB;          /* 60% Clean e-commerce canvas */
+
+    --secondary-bg: #FFFFFF;        /* Crisp white cards & surfaces */
+
+    --surface-muted: #E5E7EB;       /* Subtle borders & image wells */
+
+    --nav-bg: #111827;              /* 30% Deep navy header & footer */
+
+    --accent-color: #FFE500;        /* 10% Flipkart-style CTA yellow */
+
+    --accent-hover: #F5C400;        /* Richer yellow hover */
+
+    --accent-text: #111827;         /* High-contrast text on yellow */
+
+    --text-color: #111827;          /* Primary dark text */
+
+    --border-color: #E5E7EB;        /* Card & input borders */
+
+    --muted-text: #6B7280;          /* Secondary gray text */
+
+    color-scheme: light;            /* Light theme controls */
+}
+
+
+/* ==========================================
+   2. GLOBAL BOX SIZING
+   ========================================== */
+
+* {
+    box-sizing: border-box;         /* Padding width lo include */
+}
+
+
+/* ==========================================
+   3. BODY STYLES
+   ========================================== */
+
+body {
+    margin: 0;                     /* Default margin remove */
+    min-width: 320px;               /* Minimum screen width */
+    background: var(--primary-bg);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==========================================
+   4. ROOT ELEMENT
+   ========================================== */
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   5. COMMON FONT STYLES
+   ========================================== */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;          /* Parent font use chestundi */
+}
+
+
+/* ==========================================
+   6. KEYBOARD FOCUS
+   ========================================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   7. REDUCED MOTION SUPPORT
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

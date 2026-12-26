@@ -1,0 +1,491 @@
+/*
+==================================================
+              PROFILE CSS - CODE INDEX
+==================================================
+
+1. Main container
+2. Profile heading
+3. Profile card
+4. Profile header
+5. Avatar
+6. Customer identity
+7. Common buttons
+8. Divider
+9. Personal information grid
+10. Input fields
+11. Delivery address
+12. Save and cancel buttons
+13. Status message
+14. Information cards
+15. Logout button
+16. Responsive design
+
+==================================================
+*/
+
+
+/* ==========================================
+   1. MAIN CONTAINER
+   ========================================== */
+
+.profile-container {
+    width: 100%;                    /* Available width */
+    max-width: 900px;               /* Maximum width */
+    margin: auto;                   /* Center alignment */
+    padding: 40px 20px;             /* Lopala space */
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   2. PROFILE HEADING
+   ========================================== */
+
+.profile-heading {
+    margin-bottom: 30px;
+}
+
+.profile-heading h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.profile-heading p {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   3. PROFILE MAIN CARD
+   ========================================== */
+
+.profile-card {
+    padding: 30px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   4. PROFILE HEADER
+   ========================================== */
+
+.profile-header {
+    display: flex;                  /* Horizontal alignment */
+    align-items: center;            /* Vertical center */
+    flex-wrap: wrap;                /* Mobile lo wrap */
+    gap: 20px;
+}
+
+
+/* ==========================================
+   5. PROFILE AVATAR
+   ========================================== */
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    border-radius: 50%;             /* Circle shape */
+    font-size: 34px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   6. CUSTOMER IDENTITY
+   ========================================== */
+
+.profile-identity {
+    flex: 1;                       /* Remaining width */
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-identity h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.profile-identity p {
+    margin: 0 0 8px;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.profile-role {
+    color: #15803D;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   7. COMMON BUTTON STYLES
+   ========================================== */
+
+.profile-container button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+/* Edit profile button */
+
+.profile-edit-button {
+    background: var(--accent-color);
+    color: var(--accent-text);
+}
+
+.profile-edit-button:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+}
+
+
+/* ==========================================
+   8. HORIZONTAL DIVIDER
+   ========================================== */
+
+.profile-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 28px 0;
+}
+
+
+/* ==========================================
+   9. PERSONAL INFORMATION GRID
+   ========================================== */
+
+.profile-fields {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+
+    gap: 20px;
+    margin-top: 20px;
+}
+
+
+/* Input labels */
+
+.profile-fields label {
+    display: flex;
+    flex-direction: column;         /* Label paina input kinda */
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   10. INPUT AND SELECT FIELDS
+   ========================================== */
+
+.profile-fields input,
+.profile-fields select,
+.profile-address textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+/* Read-only fields */
+
+.profile-fields input:read-only,
+.profile-address textarea:read-only {
+    cursor: default;
+}
+
+
+/* Disabled select */
+
+.profile-fields select:disabled {
+    opacity: 1;
+    color: var(--text-color);
+}
+
+
+.profile-fields input::placeholder,
+.profile-address textarea::placeholder {
+    color: var(--muted-text);
+}
+
+
+/* Focus styles */
+
+.profile-fields input:focus,
+.profile-fields select:focus,
+.profile-address textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+
+/* ==========================================
+   11. DELIVERY ADDRESS
+   ========================================== */
+
+.profile-address {
+    margin-top: 30px;
+}
+
+.profile-address label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted-text);
+    margin-bottom: 10px;
+}
+
+.profile-address textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   12. SAVE AND CANCEL BUTTONS
+   ========================================== */
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.profile-save-button {
+    background: var(--accent-color);
+    color: var(--accent-text);
+}
+
+.profile-save-button:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+}
+
+.profile-cancel-button {
+    background: var(--border-color);
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   13. STATUS MESSAGE
+   ========================================== */
+
+.profile-message {
+    color: var(--text-color);
+    font-size: 14px;
+    margin: 20px 0 0;
+}
+
+
+/* ==========================================
+   14. ORDER AND SECURITY CARDS
+   ========================================== */
+
+.profile-info-card {
+    padding: 22px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-info-card h3 {
+    margin: 0 0 10px;
+}
+
+.profile-info-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   15. LOGOUT BUTTON
+   ========================================== */
+
+.profile-container .profile-logout-button {
+    width: 100%;
+    background: transparent;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
+.profile-logout-button:hover {
+    background: #FEE2E2;
+}
+
+
+/* ==========================================
+   16. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .profile-container {
+        padding: 25px 15px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .profile-header {
+        gap: 15px;
+    }
+
+    .profile-edit-button {
+        width: 100%;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================
+   17. CUSTOMER ORDER HISTORY
+   ========================================== */
+
+.profile-orders {
+    display: flex;                 /* Flexbox activate */
+    flex-direction: column;        /* Orders vertical ga */
+    gap: 20px;                     /* Orders madhya space */
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   17.1 INDIVIDUAL ORDER CARD
+   ========================================== */
+
+.profile-order-card {
+    background: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+/* ==========================================
+   17.2 ORDER HEADER
+   ========================================== */
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;               /* Mobile lo wrap */
+    gap: 10px;
+}
+
+.order-header p {
+    color: var(--muted-text);
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+
+/* ==========================================
+   17.3 ORDER STATUS
+   ========================================== */
+
+.order-status {
+    color: #15803D;                /* Success color */
+    background: #DCFCE7;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   17.4 ORDERED PRODUCT
+   ========================================== */
+
+.profile-order-product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+}
+
+
+/* 17.4.1 Product image */
+
+.profile-order-product img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;           /* Image stretch avvakunda */
+    border-radius: 8px;
+    background: var(--secondary-bg);
+}
+
+
+/* 17.4.2 Product details */
+
+.profile-order-product > div {
+    flex: 1;                       /* Remaining space */
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-order-product strong {
+    font-size: 14px;
+}
+
+.profile-order-product p {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   17.5 ORDER TOTAL
+   ========================================== */
+
+.profile-order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-order-total h3 {
+    color: var(--accent-hover);
+}
+
+
+/* ==========================================
+   END OF BLOCK 17
+   ========================================== */

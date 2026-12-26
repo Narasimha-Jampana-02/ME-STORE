@@ -1,0 +1,366 @@
+/*
+==================================================
+                CART CSS - INDEX
+==================================================
+
+1. Cart main container
+2. Cart heading
+3. Cart layout
+4. Product list
+5. Product card
+6. Product image
+7. Product information
+8. Quantity controls
+9. Stock limit
+10. Product total and remove button
+11. Order summary
+12. Summary rows
+13. Total price
+14. Primary button
+15. Continue shopping button
+16. Empty cart
+17. Mobile responsive design
+
+==================================================
+*/
+
+
+/* ==========================================
+   1. CART MAIN CONTAINER
+   ========================================== */
+
+.cart-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;                  /* Center alignment */
+    padding: 35px 5%;              /* Lopala space */
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   2. CART HEADING
+   ========================================== */
+
+.cart-heading {
+    margin-bottom: 25px;
+}
+
+.cart-heading h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.cart-heading p {
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   3. CART LAYOUT
+   ========================================== */
+
+.cart-layout {
+    display: grid;                 /* Grid activate */
+
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 1fr);
+
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* ==========================================
+   4. PRODUCT LIST
+   ========================================== */
+
+.cart-products {
+    display: flex;
+    flex-direction: column;        /* Vertical arrangement */
+    gap: 20px;
+}
+
+
+/* ==========================================
+   5. PRODUCT CARD
+   ========================================== */
+
+.cart-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   6. PRODUCT IMAGE
+   ========================================== */
+
+.cart-product-image {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    object-fit: contain;           /* Image stretch avvakunda */
+    padding: 8px;
+    background: var(--border-color);
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   7. PRODUCT INFORMATION
+   ========================================== */
+
+.cart-product-info {
+    flex: 1;                       /* Remaining width use */
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cart-product-info h3 {
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.cart-product-info p {
+    color: var(--accent-hover);
+}
+
+.cart-category {
+    font-size: 12px;
+    color: var(--muted-text);
+    text-transform: capitalize;
+}
+
+
+/* ==========================================
+   8. QUANTITY CONTROLS
+   ========================================== */
+
+.quantity-controls {
+    display: flex;                 /* Side by side */
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.quantity-controls button:hover {
+    border-color: var(--accent-color);
+}
+
+.quantity-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   9. STOCK LIMIT MESSAGE
+   ========================================== */
+
+.cart-stock-limit {
+    display: block;
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   10. PRODUCT TOTAL AND REMOVE BUTTON
+   ========================================== */
+
+.cart-product-total {
+    text-align: right;
+}
+
+.cart-product-total h3 {
+    font-size: 18px;
+}
+
+.cart-remove {
+    color: #DC2626;
+    background: transparent;
+    border: none;
+    padding: 6px 0;
+    cursor: pointer;
+}
+
+.cart-remove:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   11. ORDER SUMMARY
+   ========================================== */
+
+.cart-summary {
+    padding: 25px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.cart-summary h2 {
+    margin-top: 0;
+}
+
+
+/* ==========================================
+   12. SUMMARY ROWS AND DIVIDER
+   ========================================== */
+
+.cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 20px 0;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.cart-summary-row strong {
+    color: var(--text-color);
+}
+
+.cart-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+
+/* ==========================================
+   13. TOTAL PRICE
+   ========================================== */
+
+.cart-grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.cart-grand-total h2 {
+    margin: 0;
+    color: var(--accent-hover);
+}
+
+
+/* ==========================================
+   14. CHECKOUT BUTTON
+   ========================================== */
+
+.cart-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cart-primary:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+}
+
+
+/* ==========================================
+   15. CONTINUE SHOPPING BUTTON
+   ========================================== */
+
+.cart-continue {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cart-continue:hover {
+    background: var(--primary-bg);
+}
+
+
+/* ==========================================
+   16. EMPTY CART
+   ========================================== */
+
+.empty-cart {
+    padding: 50px 25px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.empty-cart p {
+    color: var(--muted-text);
+}
+
+.empty-cart .cart-primary {
+    max-width: 250px;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   17. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cart-product {
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .cart-product-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cart-product-total {
+        width: 100%;
+        text-align: left;
+    }
+
+    .cart-container {
+        padding: 20px 15px;
+    }
+
+}

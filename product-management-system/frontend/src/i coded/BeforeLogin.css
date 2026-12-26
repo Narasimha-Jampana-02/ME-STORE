@@ -1,0 +1,176 @@
+/*=========================================
+   1. LOGIN PAGE STYLES
+   ========================================= */
+
+/* 1.1 Login page main container */
+
+.login-container {
+  display: flex;                  /* Flexbox activate chestundi */
+  flex-direction: column;         /* Elements vertical ga vastayi */
+  align-items: center;            /* Horizontal ga center chestundi */
+  justify-content: center;        /* Vertical ga center chestundi */
+  min-height: 100vh;               /* Minimum full screen height */
+  padding: 20px;                  /* Lopala space istundi */
+  background-color: #f0f4f8;      /* Page background color */
+  font-family: Arial, sans-serif;  /* Text font style */
+  box-sizing: border-box;         /* Width lo padding include chestundi */
+}
+
+
+/* 1.2 Login heading styles */
+
+.login-container h2 {
+  font-size: 30px;                /* Heading text size */
+  color: #1e293b;                 /* Heading text color */
+  margin-bottom: 25px;            /* Heading kinda space */
+}
+
+
+/* 1.3 Login form container */
+
+.login-container form {
+  width: 100%;                    /* Available width use chestundi */
+  max-width: 420px;               /* Maximum form width */
+  padding: 30px;                  /* Form lopala space */
+  background-color: white;        /* Form background color */
+  border-radius: 12px;            /* Corners round chestundi */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Shadow istundi */
+  box-sizing: border-box;         /* Padding width lo include avutundi */
+}
+
+
+/* 1.4 Form elements alignment */
+
+.login-container form > div {
+  display: flex;                  /* Flexbox activate chestundi */
+  flex-direction: column;         /* Elements vertical ga vastayi */
+}
+
+
+/* 1.5 Common label styles */
+
+.login-container label {
+  font-size: 14px;                /* Label text size */
+  font-weight: 600;               /* Text bold ga chestundi */
+  color: #334155;                 /* Label text color */
+  margin-bottom: 8px;             /* Label kinda space */
+}
+
+
+/* 1.6 Common input field styles */
+
+.login-container input {
+  width: 100%;                    /* Full available width */
+  padding: 12px;                  /* Input lopala space */
+  margin-bottom: 20px;            /* Input kinda space */
+  border: 1px solid #cbd5e1;       /* Input border */
+  border-radius: 6px;             /* Corners round chestundi */
+  font-size: 14px;                /* Input text size */
+  box-sizing: border-box;         /* Padding width lo include avutundi */
+}
+
+
+/* 1.7 Username and password horizontal alignment */
+
+.login-container .input-row {
+  display: flex;                  /* Label, input side by side vastayi */
+  align-items: center;            /* Vertical ga center chestundi */
+  gap: 10px;                      /* Label, input madhya space */
+  margin-bottom: 20px;            /* Row kinda space */
+}
+
+
+/* 1.8 Username and password label alignment */
+
+.login-container .input-row label {
+  min-width: 80px;                /* Labels ki equal minimum width */
+  margin-bottom: 0;              /* Extra bottom space remove chestundi */
+}
+
+
+/* 1.9 Username and password input alignment */
+
+.login-container .input-row input {
+  flex: 1;                       /* Remaining space ni use chestundi */
+  min-width: 0;                  /* Input overflow ni prevent chestundi */
+  margin-bottom: 0;              /* Extra bottom space remove chestundi */
+}
+
+
+/* 1.10 Input focus styles */
+
+.login-container input:focus {
+  outline: none;                 /* Default outline remove chestundi */
+  border-color: #2563eb;         /* Focus ayinappudu border color */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* Focus highlight */
+}
+
+
+/* 1.11 Common button styles */
+
+.login-container button {
+  padding: 12px;                 /* Button lopala space */
+  margin-bottom: 12px;           /* Button kinda space */
+  border: none;                  /* Default border remove chestundi */
+  border-radius: 6px;            /* Corners round chestundi */
+  font-size: 14px;               /* Button text size */
+  font-weight: 600;              /* Text bold ga chestundi */
+  cursor: pointer;               /* Mouse pointer change chestundi */
+  transition: 0.2s ease;         /* Smooth style change istundi */
+}
+
+
+/* 1.12 Login button styles */
+
+.login-container button[type="submit"] {
+  background-color: #2563eb;     /* Login button background */
+  color: white;                 /* Login button text color */
+}
+
+
+/* 1.13 Login button hover */
+
+.login-container button[type="submit"]:hover {
+  background-color: #1d4ed8;     /* Mouse pettinappudu color marutundi */
+}
+
+
+/* 1.14 Other button styles */
+
+.login-container button[type="button"] {
+  background-color: #eff6ff;     /* Other buttons background */
+  color: #2563eb;                /* Other buttons text color */
+}
+
+
+/* 1.15 Other buttons hover */
+
+.login-container button[type="button"]:hover {
+  background-color: #dbeafe;     /* Mouse pettinappudu color marutundi */
+}
+
+
+/* 1.16 Create Account and Forgot Password container */
+
+.login-container .account-actions {
+  display: flex;                 /* Buttons side by side vastayi */
+  justify-content: space-between; /* Buttons madhya space istundi */
+  gap: 10px;                     /* Buttons madhya gap */
+}
+
+
+/* 1.17 Create Account and Forgot Password buttons */
+
+.login-container .account-actions button {
+  flex: 1;                       /* Rendu buttons equal width */
+  font-size: 12px;               /* Button text size */
+}
+
+
+/* =========================================
+   LOGIN PAGE STYLES COMPLETED
+   =========================================
+
+
+
+   

@@ -1,0 +1,322 @@
+/* ==========================================
+   1. DELIVERY MAIN CONTAINER
+   ========================================== */
+
+.delivery-container {
+    max-width: 1400px;
+    margin: auto;                   /* Center alignment */
+    padding: 35px 5%;
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   2. BACK TO CART BUTTON
+   ========================================== */
+
+.delivery-back {
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    color: var(--accent-hover);
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   3. CHECKOUT LAYOUT
+   ========================================== */
+
+.delivery-layout {
+    display: grid;                  /* Two column layout */
+
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 1fr);
+
+    gap: 25px;
+    align-items: start;
+}
+
+.delivery-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* ==========================================
+   4. DELIVERY INFORMATION CARD
+   ========================================== */
+
+.delivery-card {
+    padding: 25px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.delivery-card h2 {
+    margin-top: 0;
+}
+
+
+/* ==========================================
+   5. DELIVERY INPUT FIELDS
+   ========================================== */
+
+.delivery-fields {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.delivery-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted-text);
+}
+
+.delivery-fields input,
+.delivery-address textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   6. DELIVERY ADDRESS
+   ========================================== */
+
+.delivery-address {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--muted-text);
+}
+
+.delivery-address textarea {
+    resize: vertical;
+}
+
+
+/* ==========================================
+   7. PAYMENT METHOD
+   ========================================== */
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.payment-option input {
+    accent-color: var(--accent-color);
+}
+
+.delivery-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   8. ORDER SUMMARY
+   ========================================== */
+
+.delivery-summary {
+    padding: 25px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.delivery-summary h2 {
+    margin-top: 0;
+}
+
+
+/* ==========================================
+   9. ORDER PRODUCT LIST
+   ========================================== */
+
+.delivery-products {
+    max-height: 300px;
+    overflow-y: auto;               /* Horizontal page stretch avoid */
+}
+
+.delivery-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.delivery-product img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: var(--primary-bg);
+}
+
+.delivery-product > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.delivery-product p {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   10. SUMMARY ROWS
+   ========================================== */
+
+.delivery-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.delivery-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+
+/* ==========================================
+   11. TOTAL PRICE
+   ========================================== */
+
+.delivery-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.delivery-total h2 {
+    margin: 0;
+    color: var(--accent-hover);
+}
+
+
+/* ==========================================
+   12. PRIMARY BUTTON
+   ========================================== */
+
+.delivery-primary {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delivery-primary:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+}
+
+
+/* ==========================================
+   13. ERROR MESSAGE
+   ========================================== */
+
+.delivery-error {
+    color: #DC2626;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   14. ORDER CONFIRMATION
+   ========================================== */
+
+.order-success {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 35px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    font-size: 35px;
+}
+
+.confirmation-details {
+    padding: 15px;
+    margin: 20px 0;
+    background: var(--primary-bg);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   15. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .delivery-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .delivery-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .delivery-card,
+    .delivery-summary {
+        padding: 18px;
+    }
+
+}

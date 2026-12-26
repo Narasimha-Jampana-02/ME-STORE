@@ -1,0 +1,349 @@
+/* ==========================================
+   1. DASHBOARD CONTAINER
+   ========================================== */
+
+.dashboard-container {
+    min-height: 100vh;
+    background: var(--primary-bg);
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   2. DASHBOARD HEADER
+   ========================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;               /* Small screen lo wrap */
+    gap: 15px;
+    padding: 20px 5%;
+    background: var(--secondary-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h2 {
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.dashboard-header h2 span {
+    color: var(--accent-color);
+}
+
+
+/* ==========================================
+   3. USER AND LOGOUT
+   ========================================== */
+
+.dashboard-user {
+    display: flex;                 /* Side by side */
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-user button {
+    padding: 10px 18px;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard-user button:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+}
+
+
+/* ==========================================
+   4. MAIN CONTENT
+   ========================================== */
+
+.dashboard-content {
+    max-width: 1400px;
+    margin: auto;                  /* Center alignment */
+    padding: 35px 5%;
+}
+
+.dashboard-content > p {
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   5. SEARCH AND CATEGORY FILTER
+   ========================================== */
+
+.dashboard-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.dashboard-search {
+    flex: 1;                       /* Remaining width use */
+    min-width: 0;
+    padding: 14px;
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+}
+
+.dashboard-search::placeholder {
+    color: var(--muted-text);
+}
+
+.category-filter {
+    padding: 14px;
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   6. PRODUCTS GRID
+   ========================================== */
+
+.dashboard-products {
+    display: grid;                 /* Grid layout */
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+
+    gap: 20px;
+}
+
+
+/* ==========================================
+   7. PRODUCT CARD
+   ========================================== */
+
+.dashboard-product {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+    transition: 0.2s ease;
+}
+
+.dashboard-product:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.dashboard-product h3 {
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.dashboard-product p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   8. PRODUCT IMAGE
+   ========================================== */
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;           /* Image stretch avvakunda */
+    padding: 10px;
+    background: var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Image lenappudu placeholder */
+
+.product-no-image {
+    width: 100%;
+    height: 200px;
+    display: grid;
+    place-items: center;
+    background: var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   9. PRODUCT CATEGORY AND RATING
+   ========================================== */
+
+.product-category {
+    color: var(--muted-text);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.product-rating {
+    color: #D97706;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   10. PRODUCT PRICE
+   ========================================== */
+
+.product-price {
+    color: var(--text-color);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 15px 0 5px;
+}
+
+
+/* ==========================================
+   11. STOCK STATUS
+   ========================================== */
+
+.in-stock {
+    color: #15803D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.out-of-stock {
+    color: #DC2626;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   12. EMPTY SEARCH RESULT
+   ========================================== */
+
+.empty-result {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   13. RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .dashboard-content {
+        padding: 20px 15px;
+    }
+
+    .dashboard-filters {
+        flex-direction: column;
+    }
+
+    .dashboard-header h2 {
+        font-size: 18px;
+    }
+}
+/* ==========================================
+   14. PRODUCT ACTION BUTTONS
+   ========================================== */
+
+.product-actions {
+    display: flex;                /* Side by side alignment */
+    width: 100%;                  /* Full card width */
+    gap: 8px;                     /* Buttons madhya space */
+    flex-wrap: wrap;              /* Small screen lo wrap */
+    margin-top: auto;             /* Buttons card kinda */
+    padding-top: 18px;            /* Buttons paina space */
+}
+
+
+/* ==========================================
+   14.1 VIEW DETAILS BUTTON
+   ========================================== */
+
+.view-details-button {
+    flex: 1;                      /* Equal width */
+    padding: 12px 8px;            /* Button lopala space */
+    background: transparent;      /* Background remove */
+    color: var(--text-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;           /* Round corners */
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;          /* Text single line lo */
+    transition: 0.2s ease;
+}
+
+
+/* ==========================================
+   14.2 ADD TO CART BUTTON
+   ========================================== */
+
+.add-to-cart-button {
+    flex: 1;                      /* Equal width */
+    padding: 12px 8px;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+
+/* ==========================================
+   14.3 BUTTON HOVER EFFECTS
+   ========================================== */
+
+.view-details-button:hover {
+    background: var(--primary-bg);
+}
+
+.add-to-cart-button:hover {
+    background: var(--accent-hover);
+}
+
+
+/* ==========================================
+   14.4 DISABLED BUTTON
+   ========================================== */
+
+.add-to-cart-button:disabled {
+    opacity: 0.5;                 /* Button dull ga */
+    cursor: not-allowed;          /* Click unavailable */
+}
+/* ==========================================
+   14.5 PRODUCT CART STATUS
+   ========================================== */
+
+.dashboard-cart-status {
+    color: #86C9A4;          /* Success message color */
+    font-size: 12px;         /* Text size */
+    font-weight: 500;        /* Text thickness */
+    margin: 8px 0 0;        /* Paina space */
+}
+
+/* ==========================================
+   END OF BLOCK 14
+   ========================================== */

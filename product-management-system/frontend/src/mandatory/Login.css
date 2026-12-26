@@ -1,0 +1,287 @@
+/* ==========================================
+   1. LOGIN PAGE CONTAINER
+   ========================================== */
+
+.login-container {
+    min-height: 100dvh;             /* Full screen height */
+    display: flex;                  /* Flexbox activate */
+    flex-direction: column;         /* Vertical alignment */
+    align-items: center;            /* Horizontal center */
+    justify-content: center;        /* Vertical center */
+    padding: 32px 20px;             /* Lopala space */
+
+    background: radial-gradient(
+        ellipse at top,
+        rgba(255, 229, 0, 0.16),
+        var(--primary-bg) 55%
+    );                             /* Subtle warm top glow */
+
+    color: var(--text-color);       /* Text color */
+}
+
+
+/* ==========================================
+   2. BRAND NAME
+   ========================================== */
+
+.login-brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 5px;            /* Letters madhya gap */
+    margin-bottom: 40px;
+}
+
+.login-brand span {
+    background: var(--accent-color);
+    color: var(--accent-text);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-left: 6px;
+}
+
+
+/* ==========================================
+   3. LOGIN WRAPPER
+   ========================================== */
+
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;              /* Form maximum width */
+}
+
+
+/* ==========================================
+   4. LOGIN HEADING
+   ========================================== */
+
+.login-heading {
+    margin-bottom: 24px;
+}
+
+.login-heading h1 {
+    font-size: clamp(28px, 6vw, 38px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin: 0 0 10px;
+}
+
+.login-heading p {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ==========================================
+   5. LOGIN FORM
+   ========================================== */
+
+.login-form {
+    width: 100%;
+    padding: 32px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    box-shadow: 0 12px 35px rgba(17, 24, 39, 0.08);
+}
+
+
+/* ==========================================
+   6. FORM FIELDS AND LABELS
+   ========================================== */
+
+.login-field {
+    display: flex;
+    flex-direction: column;        /* Label paina input kinda */
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   7. INPUT STYLES
+   ========================================== */
+
+.login-field input {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.login-field input::placeholder {
+    color: var(--muted-text);
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+
+    box-shadow: 0 0 0 3px rgba(255, 229, 0, 0.45);
+}
+
+
+/* ==========================================
+   8. PASSWORD VISIBILITY BUTTON
+   ========================================== */
+
+.password-wrapper {
+    position: relative;           /* Button position reference */
+}
+
+.password-wrapper input {
+    padding-right: 70px;          /* Show button kosam space */
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--muted-text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   9. SIGN IN BUTTON
+   ========================================== */
+
+.login-button {
+    width: 100%;
+    height: 50px;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Mouse pettinappudu */
+
+.login-button:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   10. CREATE ACCOUNT AND FORGOT PASSWORD
+   ========================================== */
+
+.account-actions {
+    display: flex;                 /* Side by side */
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.account-actions button {
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    color: var(--muted-text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.account-actions button:hover {
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   11. DIVIDER
+   ========================================== */
+
+.login-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 24px 0;
+}
+
+
+/* ==========================================
+   12. ADMIN LOGIN BUTTON
+   ========================================== */
+
+.admin-button {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-button:hover {
+    background: var(--primary-bg);
+    border-color: var(--accent-color);
+}
+
+
+/* ==========================================
+   13. STATUS MESSAGE
+   ========================================== */
+
+.login-message {
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   14. LOGIN FOOTER
+   ========================================== */
+
+.login-footer {
+    margin-top: 35px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--muted-text);
+}
+
+
+/* ==========================================
+   15. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        padding: 24px 16px;
+    }
+
+    .login-form {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .login-brand {
+        margin-bottom: 28px;
+    }
+}

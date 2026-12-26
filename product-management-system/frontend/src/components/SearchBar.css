@@ -1,0 +1,93 @@
+/* ==========================================
+   1. SEARCHBAR CONTAINER
+   ========================================== */
+
+.searchbar-container {
+    display: flex;                  /* Side by side alignment */
+    align-items: center;            /* Vertical center */
+    flex: 1;                        /* Remaining width use */
+    min-width: 0;
+    gap: 10px;
+    padding: 0 14px;
+    min-height: 48px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   2. SEARCH ICON
+   ========================================== */
+
+.searchbar-icon {
+    color: var(--accent-color);
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   3. SEARCH INPUT
+   ========================================== */
+
+.searchbar-input {
+    flex: 1;                        /* Available width use */
+    min-width: 0;
+    width: 100%;
+    padding: 14px 0;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 14px;
+    outline: none;
+}
+
+
+/* Placeholder text */
+
+.searchbar-input::placeholder {
+    color: var(--muted-text);
+}
+
+
+/* Browser default clear icon remove */
+
+.searchbar-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+
+/* ==========================================
+   4. SEARCH FOCUS
+   ========================================== */
+
+.searchbar-container:focus-within {
+    border-color: var(--accent-color);
+
+    box-shadow:
+        0 0 0 3px rgba(117, 147, 163, 0.1);
+}
+
+
+/* ==========================================
+   5. CLEAR BUTTON
+   ========================================== */
+
+.searchbar-container .searchbar-clear {
+    background: transparent;
+    border: none;
+    padding: 5px 8px;
+    color: var(--muted-text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.searchbar-clear:hover {
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   END OF SEARCHBAR CSS
+   ========================================== */

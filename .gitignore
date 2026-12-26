@@ -1,0 +1,27 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+myvenv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Uploaded images & backups
+uploads/
+*.dump
+*.backup
+backups/
+*.log
+
+# Firebase cache
+.firebase/

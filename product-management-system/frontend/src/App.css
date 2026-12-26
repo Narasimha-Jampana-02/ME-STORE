@@ -1,0 +1,61 @@
+/* ==========================================
+   1. COMMON LOADING AND ERROR PAGE
+   ========================================== */
+
+.app-status-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--primary-bg);
+    color: var(--text-color);
+    text-align: center;
+}
+
+
+/* ==========================================
+   2. COMMON STATUS BUTTONS
+   ========================================== */
+
+.app-status-page button {
+    padding: 12px 20px;
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   3. LOADING ANIMATION
+   ========================================== */
+
+.app-loader {
+    width: 45px;
+    height: 45px;
+    border: 4px solid var(--secondary-bg);
+    border-top-color: var(--text-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+
+/* ==========================================
+   4. ROTATION ANIMATION
+   ========================================== */
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
