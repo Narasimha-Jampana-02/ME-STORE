@@ -143,6 +143,28 @@ export async function logoutUser() {
   await signOut(auth);
 }
 
+export async function ensureDemoCustomer() {
+  const demoEmail = "demo.customer@mestore.demo";
+  const demoPass = "Demo@1234";
+  try {
+    return await loginUser(demoEmail, demoPass);
+  } catch {
+    const cred = await createUserWithEmailAndPassword(auth, demoEmail, demoPass);
+    await updateAuthProfile(cred.user, { displayName: "Demo Customer" });
+    await setDoc(doc(db, "users", cred.user.uid), {
+      username: "Demo Customer",
+      email: demoEmail,
+      role: "customer",
+      name: "Demo Customer",
+      mobile: "",
+      gender: "",
+      address: "",
+      created_at: serverTimestamp(),
+    });
+    return await loginUser(demoEmail, demoPass);
+  }
+}
+
 export async function resetPassword() {
   throw new Error("Please use the password reset link sent to your email.");
 }

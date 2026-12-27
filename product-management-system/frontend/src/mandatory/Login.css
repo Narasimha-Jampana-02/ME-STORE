@@ -241,6 +241,54 @@
     border-color: var(--accent-color);
 }
 
+.demo-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.demo-label {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+.demo-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.demo-button {
+    flex: 1;
+    padding: 10px 12px;
+    background: var(--primary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.demo-button:hover {
+    border-color: var(--text-color);
+    background: var(--accent-color);
+}
+
+.demo-button-admin {
+    background: var(--nav-bg);
+    color: #F9FAFB;
+    border-color: var(--nav-bg);
+}
+
+.demo-button-admin:hover {
+    background: #1F2937;
+    color: var(--accent-color);
+}
+
 
 /* ==========================================
    13. STATUS MESSAGE

@@ -3,6 +3,7 @@
 // ==========================================
 
 import { useState } from "react";
+import { ensureDemoCustomer } from "../api/auth";
 import {
     STORE_BRAND_PRIMARY,
     STORE_BRAND_SECONDARY,
@@ -344,6 +345,55 @@ async function handleLogin(event) {
                             : "Admin Login"}
 
                     </button>
+
+                    {/* 5.11 Quick HR Demo Access */}
+
+                    <div className="demo-section">
+                        <p className="demo-label">Quick Demo Access</p>
+                        <div className="demo-buttons">
+                            <button
+                                type="button"
+                                className="demo-button"
+                                disabled={isSubmitting}
+                                onClick={async () => {
+                                    if (isSubmitting) return;
+                                    setIsSubmitting(true);
+                                    setMessage("");
+                                    try {
+                                        await ensureDemoCustomer();
+                                        const err = await onLogin("demo.customer@mestore.demo", "Demo@1234", false);
+                                        setMessage(err || "");
+                                    } catch (error) {
+                                        setMessage(error.message || "Demo login failed.");
+                                    } finally {
+                                        setIsSubmitting(false);
+                                    }
+                                }}
+                            >
+                                Demo Customer
+                            </button>
+                            <button
+                                type="button"
+                                className="demo-button demo-button-admin"
+                                disabled={isSubmitting}
+                                onClick={async () => {
+                                    if (isSubmitting) return;
+                                    setIsSubmitting(true);
+                                    setMessage("");
+                                    try {
+                                        const err = await onLogin("demo.admin@mestore.demo", "Admin@1234", true);
+                                        setMessage(err || "");
+                                    } catch (error) {
+                                        setMessage(error.message || "Demo admin login failed.");
+                                    } finally {
+                                        setIsSubmitting(false);
+                                    }
+                                }}
+                            >
+                                Demo Admin
+                            </button>
+                        </div>
+                    </div>
 
                 </form>
 
