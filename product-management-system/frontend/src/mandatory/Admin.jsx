@@ -32,6 +32,7 @@ function Admin({
     onAdd,
     onUpdate,
     onDelete,
+    onSeedProducts,
     onLogout
 }) {
 
@@ -494,6 +495,31 @@ const searchedProducts = products.filter(item =>
                 <div className="admin-user">
 
                     <span>{username}</span>
+
+                    {onSeedProducts && (
+                        <button
+                            className="admin-primary"
+                            type="button"
+                            disabled={isSubmitting}
+                            onClick={async () => {
+                                setIsSubmitting(true);
+                                try {
+                                    const res = await onSeedProducts();
+                                    setMessage(
+                                        res.added > 0
+                                            ? `Loaded ${res.added} sample products into Firestore!`
+                                            : "Sample products are already loaded."
+                                    );
+                                } catch (err) {
+                                    setMessage(err.message || "Failed to load sample products.");
+                                } finally {
+                                    setIsSubmitting(false);
+                                }
+                            }}
+                        >
+                            Load Sample Products
+                        </button>
+                    )}
 
                     <button
                         className="admin-logout"

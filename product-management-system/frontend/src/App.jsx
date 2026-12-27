@@ -57,7 +57,8 @@ import {
     fetchProducts,
     createProduct,
     updateProductAPI,
-    deleteProductAPI
+    deleteProductAPI,
+    seedSampleProducts
 } from "./api/products";
 
 
@@ -1321,6 +1322,11 @@ if (!user) {
                 onAdd={addProduct}
                 onUpdate={updateProduct}
                 onDelete={deleteProduct}
+                onSeedProducts={async () => {
+                    const result = await seedSampleProducts();
+                    setProducts(result.products);
+                    return result;
+                }}
                 onLogout={handleLogout}
             />
 

@@ -21,13 +21,39 @@ export function waitForAuthUser() {
   });
 }
 
-export async function loginUser(emailInput, password) {
-  const email = emailInput.trim();
-  if (!email.includes("@")) {
-    throw new Error("Please enter your registered email address.");
-  }
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const credential = await signInWithEmailAndPassword(auth, email, password);
+function formatAuthError(error) {
+  switch (error?.code) {
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Invalid email or password.";
+    case "auth/invalid-email":
+      return "Please enter a valid email address.";
+    case "auth/email-already-in-use":
+      return "An account with this email already exists.";
+    case "auth/weak-password":
+      return "Password must be at least 6 characters.";
+    case "auth/too-many-requests":
+      return "Too many attempts. Please try again later.";
+    default:
+      return error?.message || "Authentication failed.";
+  }
+}
+
+export async function loginUser(emailInput, password) {
+  if (typeof emailInput !== "string" || !EMAIL_REGEX.test(emailInput.trim())) {
+    throw new Error("Please enter a valid email address.");
+  }
+  const email = emailInput.trim().toLowerCase();
+
+  let credential;
+  try {
+    credential = await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    throw new Error(formatAuthError(error));
+  }
   const firebaseUser = credential.user;
   const userSnap = await getDoc(doc(db, "users", firebaseUser.uid));
   const profile = userSnap.exists() ? userSnap.data() : {};
@@ -49,9 +75,17 @@ export async function loginUser(emailInput, password) {
 }
 
 export async function registerUser(details) {
-  const email = details.email.trim();
-  const username = details.username.trim();
-  const credential = await createUserWithEmailAndPassword(auth, email, details.password);
+  if (typeof details?.email !== "string" || !EMAIL_REGEX.test(details.email.trim())) {
+    throw new Error("Please enter a valid email address.");
+  }
+  const email = details.email.trim().toLowerCase();
+  const username = String(details.username || "").trim();
+  let credential;
+  try {
+    credential = await createUserWithEmailAndPassword(auth, email, details.password);
+  } catch (error) {
+    throw new Error(formatAuthError(error));
+  }
 
   await updateAuthProfile(credential.user, { displayName: username });
   await setDoc(doc(db, "users", credential.user.uid), {

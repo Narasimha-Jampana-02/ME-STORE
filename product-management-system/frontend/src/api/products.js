@@ -6,8 +6,10 @@ import {
   getDocs,
   serverTimestamp,
   updateDoc,
+  writeBatch,
 } from "firebase/firestore";
 import { db } from "../config/firebase";
+import sampleProducts from "../data/sampleProducts.json";
 
 export async function fetchProducts() {
   const snapshot = await getDocs(collection(db, "products"));
@@ -63,4 +65,36 @@ export async function updateProductAPI(id, productData) {
 export async function deleteProductAPI(id) {
   await deleteDoc(doc(db, "products", String(id)));
   return { message: "Product deleted" };
+}
+
+export async function seedSampleProducts() {
+  const existing = await getDocs(collection(db, "products"));
+  const existingNames = new Set(
+    existing.docs.map((item) => String(item.data().name || "").toLowerCase())
+  );
+
+  const batch = writeBatch(db);
+  let added = 0;
+
+  for (const item of sampleProducts) {
+    if (existingNames.has(item.name.toLowerCase())) continue;
+    const ref = doc(collection(db, "products"));
+    batch.set(ref, {
+      name: item.name,
+      description: item.description || "",
+      category: item.category,
+      price: Number(item.price),
+      stock: Number(item.stock),
+      image: item.image || null,
+      rating: item.rating ?? null,
+      created_at: serverTimestamp(),
+    });
+    added += 1;
+  }
+
+  if (added > 0) {
+    await batch.commit();
+  }
+
+  return { added, products: await fetchProducts() };
 }
