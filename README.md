@@ -88,7 +88,7 @@ ME-STORE/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Narasimha-Jampana-02/ME-STORE.git
+git clone https://github.com/Narasimha-Jampana/ME-STORE.git
 cd ME-STORE/product-management-system/frontend
 ```
 
@@ -111,5 +111,5 @@ npx -y firebase-tools@latest deploy --only firestore,hosting
 
 **Narasimha Jampana** — Full-Stack Developer
 - **Live App:** [me-store-12.web.app](https://me-store-12.web.app)
-- **GitHub:** [@Narasimha-Jampana-02](https://github.com/Narasimha-Jampana-02)
-- **Email:** narasimhajampana01@gmail.com
+- **GitHub:** [@Narasimha-Jampana](https://github.com/Narasimha-Jampana)
+- **Email:** narasimhajampana12@gmail.com
