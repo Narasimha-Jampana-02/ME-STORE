@@ -372,26 +372,6 @@ async function handleLogin(event) {
                             >
                                 Demo Customer
                             </button>
-                            <button
-                                type="button"
-                                className="demo-button demo-button-admin"
-                                disabled={isSubmitting}
-                                onClick={async () => {
-                                    if (isSubmitting) return;
-                                    setIsSubmitting(true);
-                                    setMessage("");
-                                    try {
-                                        const err = await onLogin("demo.admin@mestore.demo", "Admin@1234", true);
-                                        setMessage(err || "");
-                                    } catch (error) {
-                                        setMessage(error.message || "Demo admin login failed.");
-                                    } finally {
-                                        setIsSubmitting(false);
-                                    }
-                                }}
-                            >
-                                Demo Admin
-                            </button>
                         </div>
                     </div>
 
