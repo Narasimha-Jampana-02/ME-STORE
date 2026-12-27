@@ -1,0 +1,240 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: products
+    // Document ID: auto-generated or productId
+    // Fields:
+    //   - name: string (required, 1..200 chars)
+    //   - description: string (required, 0..2000 chars)
+    //   - category: string (required, 1..100 chars)
+    //   - price: number (required, >= 0)
+    //   - stock: number/int (required, >= 0)
+    //   - image: string or null (optional, <= 900000 chars for URL/data URI)
+    //   - rating: number or null (optional, 0..5)
+    //   - created_at: timestamp or string (optional, immutable on update)
+    //   - updated_at: timestamp or string (optional)
+    //
+    // Collection: users
+    // Document ID: request.auth.uid
+    // Fields:
+    //   - username: string (required, 1..100 chars, immutable)
+    //   - email: string (required, valid email <= 254 chars, immutable)
+    //   - role: string (required, 'customer' on self-create; immutable on update)
+    //   - name: string (optional, 0..100 chars)
+    //   - mobile: string (optional, 0..20 chars)
+    //   - gender: string (optional, 0..30 chars)
+    //   - address: string (optional, 0..500 chars)
+    //   - created_at: timestamp or string (optional, immutable)
+    //   - updated_at: timestamp or string (optional)
+    //
+    // Subcollection: users/{userId}/cart
+    // Document ID: productId
+    // Fields:
+    //   - product_id: string (required, must equal productId, immutable)
+    //   - quantity: int (required, 1..999)
+    //
+    // Collection: orders
+    // Document ID: auto-generated orderId
+    // Fields:
+    //   - user_id: string (required, must equal request.auth.uid on create, immutable)
+    //   - items: list (required, 1..100 items)
+    //   - total: number (required, >= 0)
+    //   - delivery_name: string (required, 1..150 chars)
+    //   - mobile: string (required, 1..20 chars)
+    //   - address: string (required, 1..500 chars)
+    //   - city: string (required, 1..100 chars)
+    //   - postal_code: string (required, 1..20 chars)
+    //   - payment_method: string (required, 1..50 chars)
+    //   - status: string (optional, allowed order status enum)
+    //   - created_at: timestamp or string (optional, immutable)
+    //   - updated_at: timestamp or string (optional)
+    //
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalTimestampOrString(field) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] is timestamp ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() <= 64);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidProduct(data) {
+      return hasOnlyAllowedFields([
+               'name', 'description', 'category', 'price', 'stock',
+               'image', 'rating', 'created_at', 'updated_at'
+             ]) &&
+             hasRequiredFields(['name', 'description', 'category', 'price', 'stock']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.description is string && data.description.size() <= 2000 &&
+             data.category is string && data.category.size() > 0 && data.category.size() <= 100 &&
+             data.price is number && data.price >= 0 && data.price <= 10000000 &&
+             data.stock is number && data.stock >= 0 && data.stock <= 10000000 &&
+             (!('image' in data) || data.image == null ||
+              (data.image is string && data.image.size() <= 900000)) &&
+             (!('rating' in data) || data.rating == null ||
+              (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+             isValidOptionalTimestampOrString('created_at') &&
+             isValidOptionalTimestampOrString('updated_at');
+    }
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields([
+               'username', 'email', 'role', 'name', 'mobile',
+               'gender', 'address', 'created_at', 'updated_at'
+             ]) &&
+             hasRequiredFields(['username', 'email', 'role']) &&
+             data.username is string && data.username.size() > 0 && data.username.size() <= 100 &&
+             isValidEmail(data.email) &&
+             data.role in ['customer', 'admin'] &&
+             isValidOptionalString('name', 0, 100) &&
+             isValidOptionalString('mobile', 0, 20) &&
+             isValidOptionalString('gender', 0, 30) &&
+             isValidOptionalString('address', 0, 500) &&
+             isValidOptionalTimestampOrString('created_at') &&
+             isValidOptionalTimestampOrString('updated_at');
+    }
+
+    function isValidCartItem(data, productId) {
+      return hasOnlyAllowedFields(['product_id', 'quantity']) &&
+             hasRequiredFields(['product_id', 'quantity']) &&
+             data.product_id is string &&
+             data.product_id == productId &&
+             data.product_id.size() > 0 && data.product_id.size() <= 128 &&
+             data.quantity is int &&
+             data.quantity >= 1 && data.quantity <= 999;
+    }
+
+    function isValidOrder(data) {
+      return hasOnlyAllowedFields([
+               'user_id', 'items', 'total', 'delivery_name', 'mobile',
+               'address', 'city', 'postal_code', 'payment_method',
+               'status', 'created_at', 'updated_at'
+             ]) &&
+             hasRequiredFields([
+               'user_id', 'items', 'total', 'delivery_name', 'mobile',
+               'address', 'city', 'postal_code', 'payment_method'
+             ]) &&
+             data.user_id is string && data.user_id.size() > 0 && data.user_id.size() <= 128 &&
+             data.items is list && data.items.size() >= 1 && data.items.size() <= 100 &&
+             data.total is number && data.total >= 0 && data.total <= 100000000 &&
+             data.delivery_name is string && data.delivery_name.size() > 0 && data.delivery_name.size() <= 150 &&
+             data.mobile is string && data.mobile.size() > 0 && data.mobile.size() <= 20 &&
+             data.address is string && data.address.size() > 0 && data.address.size() <= 500 &&
+             data.city is string && data.city.size() > 0 && data.city.size() <= 100 &&
+             data.postal_code is string && data.postal_code.size() > 0 && data.postal_code.size() <= 20 &&
+             data.payment_method is string && data.payment_method.size() > 0 && data.payment_method.size() <= 50 &&
+             (!('status' in data) || (data.status is string &&
+              data.status in ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'])) &&
+             isValidOptionalTimestampOrString('created_at') &&
+             isValidOptionalTimestampOrString('updated_at');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public catalog: anyone can browse; only admins can manage products
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidProduct(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidProduct(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['created_at']);
+      allow delete: if isAdmin();
+    }
+
+    // User profiles: owner or admin can read; owner can self-register as 'customer'
+    // and update only non-privileged profile fields
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) &&
+                       request.resource.data.role == 'customer' &&
+                       isValidUser(request.resource.data);
+      allow update: if isOwner(userId) &&
+                       isValidUser(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['role', 'email', 'username', 'created_at']) &&
+                       request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['name', 'mobile', 'gender', 'address', 'updated_at']);
+      allow delete: if false;
+
+      // User shopping cart: strictly owner-only
+      match /cart/{productId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidCartItem(request.resource.data, productId);
+        allow update: if isOwner(userId) &&
+                         isValidCartItem(request.resource.data, productId) &&
+                         areImmutableFieldsUnchanged(['product_id']);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Customer orders: owner or admin can read; authenticated user can create their own;
+    // only admins can update order status/details
+    match /orders/{orderId} {
+      allow read: if (isAuthenticated() && resource.data.user_id == request.auth.uid) || isAdmin();
+      allow create: if isAuthenticated() &&
+                       request.resource.data.user_id == request.auth.uid &&
+                       isValidOrder(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidOrder(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['user_id', 'created_at']);
+      allow delete: if false;
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

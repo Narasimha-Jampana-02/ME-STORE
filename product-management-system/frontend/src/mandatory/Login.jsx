@@ -181,14 +181,14 @@ async function handleLogin(event) {
                     <div className="login-field">
 
                         <label htmlFor="username">
-                            Username
+                            Email
                         </label>
 
                         <input
                             id="username"
-                            type="text"
-                            placeholder="Enter your username"
-                            autoComplete="username"
+                            type="email"
+                            placeholder="Enter your email"
+                            autoComplete="email"
                             value={username}
                             onChange={e =>
                                 setUsername(e.target.value)

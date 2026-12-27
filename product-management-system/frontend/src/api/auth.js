@@ -1,171 +1,104 @@
-// ==========================================
-// 1. BACKEND API URL
-// ==========================================
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile as updateAuthProfile,
+} from "firebase/auth";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { auth, db } from "../config/firebase";
 
-const API_URL = "http://127.0.0.1:8000/api";
-
-// ==========================================
-// 2. COMMON API REQUEST FUNCTION
-// ==========================================
-
-export async function apiRequest(
-
-    endpoint,
-
-    { method = "GET", body, token, signal } = {}
-
-) {
-
-    // 2.1 Request headers
-
-    const headers = {};
-
-    if (body !== undefined && !(body instanceof FormData)) {
-
-        headers["Content-Type"] = "application/json";
-    }
-
-    // 2.2 JWT token attach chestundi
-
-    if (token) {
-
-        headers.Authorization = `Bearer ${token}`;
-    }
-
-    // 2.3 API request send chestundi
-
-    const response = await fetch(
-
-        `${API_URL}${endpoint}`,
-
-        {
-            method,
-
-            headers,
-
-            signal,
-
-            body: body instanceof FormData
-                ? body
-                : body !== undefined
-                    ? JSON.stringify(body)
-                    : undefined
-        }
-
-    );
-
-    // 2.4 Response data retrieve chestundi
-
-    const data = await response.json().catch(() => null);
-
-    // 2.5 Error handling
-
-    if (!response.ok) {
-
-        const message = Array.isArray(data?.detail)
-
-            ? data.detail.map(item => item.msg).join(", ")
-
-            : data?.detail || "API request failed";
-
-        throw new Error(message);
-    }
-
-    return data;
-}
-
-// ==========================================
-// 3. LOGIN API
-// ==========================================
-
-export async function loginUser(username, password) {
-
-    return apiRequest("/auth/login", {
-
-        method: "POST",
-
-        body: {
-            username,
-            password
-        }
-
+export function waitForAuthUser() {
+  if (auth.currentUser) {
+    return Promise.resolve(auth.currentUser);
+  }
+  return new Promise((resolve) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      unsubscribe();
+      resolve(user);
     });
+  });
 }
 
-// ==========================================
-// 4. REGISTRATION API
-// ==========================================
+export async function loginUser(emailInput, password) {
+  const email = emailInput.trim();
+  if (!email.includes("@")) {
+    throw new Error("Please enter your registered email address.");
+  }
+
+  const credential = await signInWithEmailAndPassword(auth, email, password);
+  const firebaseUser = credential.user;
+  const userSnap = await getDoc(doc(db, "users", firebaseUser.uid));
+  const profile = userSnap.exists() ? userSnap.data() : {};
+
+  const token = await firebaseUser.getIdToken();
+  return {
+    access_token: token,
+    user: {
+      id: firebaseUser.uid,
+      username: profile.username || firebaseUser.displayName || email.split("@")[0],
+      email: firebaseUser.email || email,
+      role: profile.role || "customer",
+      name: profile.name || profile.username || firebaseUser.displayName || "",
+      mobile: profile.mobile || "",
+      gender: profile.gender || "",
+      address: profile.address || "",
+    },
+  };
+}
 
 export async function registerUser(details) {
+  const email = details.email.trim();
+  const username = details.username.trim();
+  const credential = await createUserWithEmailAndPassword(auth, email, details.password);
 
-    return apiRequest("/auth/register", {
+  await updateAuthProfile(credential.user, { displayName: username });
+  await setDoc(doc(db, "users", credential.user.uid), {
+    username,
+    email,
+    role: "customer",
+    name: username,
+    mobile: "",
+    gender: "",
+    address: "",
+    created_at: serverTimestamp(),
+  });
 
-        method: "POST",
-
-        body: details
-
-    });
+  await signOut(auth);
+  return { message: "Account created successfully" };
 }
 
-// ==========================================
-// 5. GET CURRENT USER API
-// ==========================================
+export async function getCurrentUser() {
+  const firebaseUser = await waitForAuthUser();
+  if (!firebaseUser) {
+    throw new Error("Not authenticated");
+  }
 
-export async function getCurrentUser(token) {
+  const userSnap = await getDoc(doc(db, "users", firebaseUser.uid));
+  const profile = userSnap.exists() ? userSnap.data() : {};
 
-    return apiRequest("/auth/me", {
-
-        token
-
-    });
+  return {
+    id: firebaseUser.uid,
+    username: profile.username || firebaseUser.displayName || firebaseUser.email?.split("@")[0] || "",
+    email: firebaseUser.email || "",
+    role: profile.role || "customer",
+    name: profile.name || profile.username || firebaseUser.displayName || "",
+    mobile: profile.mobile || "",
+    gender: profile.gender || "",
+    address: profile.address || "",
+  };
 }
-
-// ==========================================
-// END OF AUTHENTICATION API
-// ==========================================
-
-// ==========================================
-// FORGOT PASSWORD API
-// ==========================================
 
 export async function forgotPassword(email) {
-
-    return await apiRequest("/auth/forgot-password", {
-
-        method: "POST",
-
-        body: {
-
-            email: email
-
-        }
-
-    });
+  await sendPasswordResetEmail(auth, email.trim());
+  return { message: "Password reset link sent to your email." };
 }
 
-
-// ==========================================
-// RESET PASSWORD API
-// ==========================================
-
-export async function resetPassword(token, newPassword) {
-
-    return await apiRequest("/auth/reset-password", {
-
-        method: "POST",
-
-        body: {
-
-            token: token,
-
-            new_password: newPassword
-
-        }
-
-    });
+export async function logoutUser() {
+  await signOut(auth);
 }
 
-
-// ==========================================
-// END OF PASSWORD RECOVERY APIs
-// ==========================================
+export async function resetPassword() {
+  throw new Error("Please use the password reset link sent to your email.");
+}

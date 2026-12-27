@@ -1,87 +1,72 @@
-// ==========================================
-// 1. API IMPORT
-// ==========================================
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+} from "firebase/firestore";
+import { db } from "../config/firebase";
+import { waitForAuthUser } from "./auth";
 
-import { apiRequest } from "./auth";
-
-
-// ==========================================
-// 2. FETCH CUSTOMER CART
-// ==========================================
-
-export async function fetchCart(token, signal) {
-
-    return await apiRequest("/cart", {
-
-        method: "GET",
-        token,
-        signal
-
-    });
+async function requireUid() {
+  const user = await waitForAuthUser();
+  if (!user) throw new Error("Please log in to manage your cart.");
+  return user.uid;
 }
 
-
-// ==========================================
-// 3. ADD PRODUCT TO CART
-// ==========================================
-
-export async function addCartItem(productId, token) {
-
-    return await apiRequest("/cart", {
-
-        method: "POST",
-
-        body: {
-            product_id: productId,
-            quantity: 1
-        },
-
-        token
-
-    });
+export async function fetchCart() {
+  const uid = await requireUid();
+  const cartSnap = await getDocs(collection(db, "users", uid, "cart"));
+  const items = await Promise.all(
+    cartSnap.docs.map(async (cartDoc) => {
+      const cartData = cartDoc.data();
+      const productId = String(cartData.product_id || cartDoc.id);
+      const productSnap = await getDoc(doc(db, "products", productId));
+      const product = productSnap.exists() ? productSnap.data() : {};
+      return {
+        product_id: productId,
+        id: productId,
+        quantity: Number(cartData.quantity || 1),
+        name: product.name || "Product",
+        price: Number(product.price || 0),
+        image: product.image || null,
+        stock: Number(product.stock ?? 0),
+      };
+    })
+  );
+  return items;
 }
 
+export async function addCartItem(productId) {
+  const uid = await requireUid();
+  const id = String(productId);
+  const cartRef = doc(db, "users", uid, "cart", id);
+  const existing = await getDoc(cartRef);
 
-// ==========================================
-// 4. UPDATE CART QUANTITY
-// ==========================================
+  if (existing.exists()) {
+    const nextQty = Number(existing.data().quantity || 1) + 1;
+    await updateDoc(cartRef, { quantity: nextQty });
+  } else {
+    await setDoc(cartRef, { product_id: id, quantity: 1 });
+  }
 
-export async function updateCartItem(
-    productId,
-    quantity,
-    token
-) {
-
-    return await apiRequest(`/cart/${productId}`, {
-
-        method: "PATCH",
-
-        body: {
-            quantity
-        },
-
-        token
-
-    });
+  return await fetchCart();
 }
 
-
-// ==========================================
-// 5. REMOVE PRODUCT FROM CART
-// ==========================================
-
-export async function removeCartItem(productId, token) {
-
-    return await apiRequest(`/cart/${productId}`, {
-
-        method: "DELETE",
-
-        token
-
-    });
+export async function updateCartItem(productId, quantity) {
+  const uid = await requireUid();
+  const id = String(productId);
+  await updateDoc(doc(db, "users", uid, "cart", id), {
+    quantity: Number(quantity),
+  });
+  return await fetchCart();
 }
 
-
-// ==========================================
-// END OF CART API
-// ==========================================
+export async function removeCartItem(productId) {
+  const uid = await requireUid();
+  const id = String(productId);
+  await deleteDoc(doc(db, "users", uid, "cart", id));
+  return await fetchCart();
+}

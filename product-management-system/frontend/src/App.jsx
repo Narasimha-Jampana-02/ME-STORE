@@ -63,7 +63,7 @@ import {
 
 // 3.2 Authentication API
 
-import { loginUser } from "./api/auth";
+import { loginUser, logoutUser } from "./api/auth";
 
 
 // 3.3 Customer profile API
@@ -539,6 +539,8 @@ async function handleLogin(username, password, isAdmin) {
 // ==========================================
 
 function handleLogout() {
+
+    logoutUser().catch(() => {});
 
     // 7.1 Reset current page
 

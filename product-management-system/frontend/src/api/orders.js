@@ -1,115 +1,103 @@
-// ==========================================
-// 1. API IMPORT
-// ==========================================
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  query,
+  where,
+} from "firebase/firestore";
+import { db } from "../config/firebase";
+import { waitForAuthUser } from "./auth";
+import { fetchCart } from "./cart";
 
-import { apiRequest } from "./auth";
-
-
-// ==========================================
-// 2. PLACE ORDER API
-// ==========================================
-
-export async function createOrder(deliveryDetails, token) {
-
-    return await apiRequest("/orders", {
-
-        method: "POST",
-
-        body: deliveryDetails,
-
-        token
-
-    });
+async function requireUid() {
+  const user = await waitForAuthUser();
+  if (!user) throw new Error("Please log in to continue.");
+  return user.uid;
 }
 
+export async function createOrder(deliveryDetails) {
+  const uid = await requireUid();
+  const cartItems = await fetchCart();
+  if (!cartItems.length) {
+    throw new Error("Your cart is empty.");
+  }
 
-// ==========================================
-// 3. FETCH CUSTOMER ORDERS
-// ==========================================
+  const items = cartItems.map((item) => ({
+    product_id: String(item.product_id),
+    product_name: item.name,
+    price: Number(item.price),
+    quantity: Number(item.quantity),
+  }));
 
-export async function fetchOrders(token, signal) {
+  const total = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
-    return await apiRequest("/orders", {
+  const orderPayload = {
+    user_id: uid,
+    items,
+    total,
+    delivery_name: deliveryDetails.delivery_name || deliveryDetails.name || deliveryDetails.fullName || "",
+    mobile: deliveryDetails.mobile || "",
+    address: deliveryDetails.address || "",
+    city: deliveryDetails.city || "",
+    postal_code: deliveryDetails.postal_code || deliveryDetails.postalCode || deliveryDetails.pincode || "",
+    payment_method: deliveryDetails.payment_method || deliveryDetails.paymentMethod || "cod",
+    status: "confirmed",
+    created_at: new Date().toISOString(),
+  };
 
-        method: "GET",
+  const orderRef = await addDoc(collection(db, "orders"), orderPayload);
 
-        token,
+  // Clear user's cart after order is placed
+  const cartSnap = await getDocs(collection(db, "users", uid, "cart"));
+  await Promise.all(
+    cartSnap.docs.map((cartDoc) =>
+      deleteDoc(doc(db, "users", uid, "cart", cartDoc.id))
+    )
+  );
 
-        signal
-
-    });
+  return { id: orderRef.id, ...orderPayload };
 }
 
-// ==========================================
-// 4. CONVERT BACKEND ORDER TO FRONTEND FORMAT
-// ==========================================
+export async function fetchOrders() {
+  const uid = await requireUid();
+  const q = query(collection(db, "orders"), where("user_id", "==", uid));
+  const snapshot = await getDocs(q);
+  const orders = snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data(),
+  }));
+
+  return orders.sort((a, b) =>
+    String(b.created_at || "").localeCompare(String(a.created_at || ""))
+  );
+}
 
 export function formatOrder(order) {
-
-    return {
-
-        ...order,
-
-
-        // 4.1 Order ID string ga convert chestundi
-
-        id: String(order.id),
-
-
-        // 4.2 Ordered products format chestundi
-
-        products: (order.items || []).map(item => ({
-
-            ...item,
-
-            id: item.product_id,
-
-            name: item.product_name,
-
-            price: Number(item.price)
-
-        })),
-
-
-        // 4.3 Delivery details format chestundi
-
-        delivery: {
-
-            name: order.delivery_name,
-
-            fullName: order.delivery_name,
-
-            mobile: order.mobile,
-
-            address: order.address,
-
-            city: order.city,
-
-            postalCode: order.postal_code,
-
-            pincode: order.postal_code
-
-        },
-
-
-        // 4.4 Total amount number ga convert chestundi
-
-        total: Number(order.total),
-
-
-        // 4.5 Payment method
-
-        paymentMethod: order.payment_method,
-
-
-        // 4.6 Order date
-
-        date: order.created_at
-
-    };
+  return {
+    ...order,
+    id: String(order.id),
+    products: (order.items || []).map((item) => ({
+      ...item,
+      id: item.product_id,
+      name: item.product_name,
+      price: Number(item.price),
+    })),
+    delivery: {
+      name: order.delivery_name,
+      fullName: order.delivery_name,
+      mobile: order.mobile,
+      address: order.address,
+      city: order.city,
+      postalCode: order.postal_code,
+      pincode: order.postal_code,
+    },
+    total: Number(order.total),
+    paymentMethod: order.payment_method,
+    date: order.created_at,
+  };
 }
-
-
-// ==========================================
-// END OF ORDER APIs
-// ==========================================
