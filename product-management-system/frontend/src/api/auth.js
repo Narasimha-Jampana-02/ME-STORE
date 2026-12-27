@@ -21,7 +21,8 @@ export function waitForAuthUser() {
   });
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+const USERNAME_REGEX = /^[a-zA-Z0-9_ -]{3,30}$/;
 
 function formatAuthError(error) {
   switch (error?.code) {
@@ -79,7 +80,16 @@ export async function registerUser(details) {
     throw new Error("Please enter a valid email address.");
   }
   const email = details.email.trim().toLowerCase();
-  const username = String(details.username || "").trim();
+  if (email.endsWith("@gmai.com") || email.endsWith("@gmial.com")) {
+    throw new Error("Did you mean @gmail.com? Please check your email spelling.");
+  }
+  const username = typeof details?.username === "string" ? details.username.trim() : "";
+  if (!USERNAME_REGEX.test(username)) {
+    throw new Error("Username must be 3-30 characters (letters, numbers, spaces, _ or -).");
+  }
+  if (typeof details?.password !== "string" || details.password.length < 6) {
+    throw new Error("Password must be at least 6 characters.");
+  }
   let credential;
   try {
     credential = await createUserWithEmailAndPassword(auth, email, details.password);

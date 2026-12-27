@@ -39,6 +39,29 @@ function Register({ onBack }) {
 
         if (isSubmitting) return;
 
+        const cleanUsername = username.trim();
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!/^[a-zA-Z0-9_ -]{3,30}$/.test(cleanUsername)) {
+            setMessage("Username must be 3-30 characters (letters, numbers, spaces, _ or -).");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(cleanEmail)) {
+            setMessage("Please enter a valid email address.");
+            return;
+        }
+
+        if (cleanEmail.endsWith("@gmai.com") || cleanEmail.endsWith("@gmial.com")) {
+            setMessage("Did you mean @gmail.com? Please check your email spelling.");
+            return;
+        }
+
+        if (typeof password !== "string" || password.length < 6) {
+            setMessage("Password must be at least 6 characters.");
+            return;
+        }
+
         if (password !== confirmPassword) {
 
             setMessage("Passwords do not match.");
